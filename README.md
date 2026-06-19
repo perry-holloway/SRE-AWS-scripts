@@ -6,6 +6,7 @@ The scripts are organized by domain:
 
 - `scripts/observability`: log analysis, health checks, SLO checks, and latency calculations
 - `scripts/aws`: AWS operational automation, tagging, security patching, drift detection, and log triage
+- `scripts/security`: read-only IAM, S3, and network security audits
 - `scripts/utilities`: standalone helper scripts for config validation, memory calculation, and JSON parsing
 - `examples`: sample input files used to test or demonstrate the scripts
 
@@ -54,6 +55,14 @@ AWS scripts require configured AWS credentials and permissions for the APIs they
 | `scripts/aws/aws_vulnerability_patch_routine.py` | Queries Amazon Inspector findings and optionally patches affected online EC2 instances through SSM Patch Manager. |
 | `scripts/aws/aws_cleanup_storage_network_logs.sh` | Finds unused EBS volumes, unassociated Elastic IPs, and exports older CloudWatch Logs to S3. |
 | `scripts/aws/terraform_aws_drift_alert.sh` | Detects Terraform drift with `terraform plan -refresh-only` and sends SNS or webhook alerts. |
+
+### Security Audits
+
+| Script | Purpose |
+| --- | --- |
+| `scripts/security/iam_access_hygiene_audit.py` | Flags IAM users without MFA, old or unused access keys, unused roles, and wildcard policies; optionally enriches results with IAM Access Advisor and Access Analyzer findings. |
+| `scripts/security/s3_security_audit.py` | Scans S3 buckets for public-access gaps, public ACLs, missing SSE-S3/SSE-KMS encryption, disabled versioning, missing public-ACL deny policy, and AWS Config compliance state. |
+| `scripts/security/network_security_audit.py` | Finds public ingress to SSH, RDP, and common database ports, unattached security groups, and available ENIs. |
 
 ### Utilities
 
