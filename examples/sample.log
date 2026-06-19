@@ -1,0 +1,4 @@
+203.0.113.8 - - [18/Jun/2026:12:00:00 -0500] "GET /api/orders HTTP/1.1" 200 1234 request_time=0.120
+203.0.113.9 - - [18/Jun/2026:12:00:01 -0500] "POST /api/orders HTTP/1.1" 503 44 request_time=1.420
+{"client_ip":"203.0.113.8","status":500,"path":"/api/payments","duration_ms":860}
+level=info ip=198.51.100.22 status=404 duration=240ms request="GET /missing HTTP/1.1"

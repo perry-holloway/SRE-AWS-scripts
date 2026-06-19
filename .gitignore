@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local/generated workspace folders
+outputs/
+work/
+
+# Logs and archives
+*.log
+!examples/**/*.log
+*.gz
+*.zip
+
+# Secrets and cloud state
+.env
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.terraform/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

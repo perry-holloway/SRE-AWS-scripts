@@ -1,0 +1,23 @@
+{
+  "regions": [
+    {
+      "name": "us-east",
+      "clusters": [
+        {
+          "name": "api",
+          "servers": [
+            {"hostname": "api-1", "cpu": {"saturation": 72}},
+            {"hostname": "api-2", "cpu": {"saturation": 91}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "us-west",
+      "servers": [
+        {"host": "worker-1", "cpu_saturation": 83},
+        {"host": "worker-2", "cpu_saturation": 44}
+      ]
+    }
+  ]
+}

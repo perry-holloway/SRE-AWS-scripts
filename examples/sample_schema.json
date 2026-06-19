@@ -1,0 +1,8 @@
+{
+  "fields": {
+    "service.name": {"required": true, "type": "str"},
+    "service.port": {"required": true, "type": "int", "min": 1, "max": 65535},
+    "environment": {"required": true, "type": "str", "choices": ["dev", "stage", "prod"]},
+    "logging.level": {"required": false, "type": "str", "regex": "^(DEBUG|INFO|WARN|ERROR)$"}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "service": {
+    "name": "orders-api",
+    "port": 8080
+  },
+  "environment": "prod",
+  "logging": {
+    "level": "INFO"
+  }
+}

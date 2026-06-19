@@ -1,0 +1,128 @@
+Question: What is the purpose of lambda functions in Python, and how are they different from regular functions?
+Answer: Lambda functions are used to create small, anonymous functions that can be used in place of regular functions. They are different from regular functions in that they do not have a name and can only contain a single expression.
+
+
+Question: What is a generator function in Python, and how is it different from a regular function?
+Answer: A generator function is a special type of function that can be used to generate a sequence of values on-the-fly. It is different from a regular function in that it uses the “yield” keyword to return values one-at-a-time instead of returning a list of all values at once.
+
+Question: What is the purpose of the “yield” keyword in Python, and how is it used in generator functions?
+Answer: The yield keyword is used in generator functions to return a value and temporarily suspend the function’s execution. When the generator function is called again, it resumes execution from the point it left off and continues generating values one-at-a-time.
+
+Question: What is meta-programming in Python, and how is it used?
+Answer: Meta-programming is writing code that can manipulate code at runtime. It is used to create generic, reusable code, or to modify the behavior of existing code dynamically.
+
+Question: This code is supposed to create a generator that yields the first n numbers in the Fibonacci sequence. Fix the code.
+
+   def fibonacci(n):
+       a, b = 0, 1
+       for i in range(n):
+           yield b
+           a, b = b, a+b
+
+   print(fibonacci(5))
+Code language: Python (python)
+Answer: The code is correct, but the print() statement is printing the generator object instead of the sequence of numbers. To print the sequence of numbers, you can convert the generator to a list:
+
+   def fibonacci(n):
+       a, b = 0, 1
+       for i in range(n):
+           yield b
+           a, b = b, a+b
+
+   print(list(fibonacci(5)))
+Code language: Python (python)
+
+Question: This code is supposed to return a list of all odd numbers from the input list. Fix the code.
+
+  def get_odd_numbers(nums):
+     odd_nums = filter(lambda num: num % 2)
+     return list(odd_nums)
+  nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  print(get_odd_numbers(nums))
+Code language: Python (python)
+Answer: The lambda function inside the filter() function is missing the argument nums in the expression. The corrected code is:
+
+ def get_odd_numbers(nums):
+     odd_nums = filter(lambda num: num % 2, nums)
+     return list(odd_nums)
+nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+print(get_odd_numbers(nums))
+Code language: Python (python)
+
+Question: What are decorators in Python, and how are they used?
+Answer: Decorators are a way to modify the behavior of a function or class in Python without changing its source code. They are implemented as callable objects that take another function or class as an argument and return a modified version of it.
+
+Question: This code is supposed to use a lambda function to sort a list of dictionaries by the value of a specific key. Fix the code.
+data = [{'name': 'Alice', 'age': 28}, {'name': 'Bob', 'age': 21}, {'name': 'Charlie', 'age': 35}]
+
+sorted_data = sorted(data, key=lambda x: x['age'])
+print(sorted_data)
+Code language: Python (python)
+Answer:
+
+The code is correct and will sort the list of dictionaries by the age key.
+
+Question: This code is supposed to create a metaclass that allows classes to be initialized with a dictionary of attributes. Fix the code.
+
+class DictMeta(type):
+    def __new__(mcs, name, bases, attrs):
+        obj = super().__new__(mcs, name, bases, attrs)
+        obj.__dict__.update(attrs)
+        return obj
+
+class MyClass(metaclass=DictMeta):
+    def __init__(self, data):
+        self.data = data
+
+my_instance = MyClass({'name': 'Alice', 'age': 28})
+print(my_instance.name, my_instance.age)
+Code language: Python (python)
+Answer:
+
+class DictMeta(type):
+    def __new__(mcs, name, bases, attrs, **kwargs):
+        new_attrs = {}
+        for key, value in attrs.items():
+            if isinstance(value, dict):
+                new_attrs.update(value)
+            else:
+                new_attrs[key] = value
+        return super().__new__(mcs, name, bases, new_attrs)
+
+class MyClass(metaclass=DictMeta):
+    def __init__(self, name=None, age=None):
+        self.name = name
+        self.age = age
+
+my_instance = MyClass({'name': 'Alice', 'age': 28})
+print(my_instance.name, my_instance.age)
+Code language: Python (python)
+In the DictMeta class, the __new__ method should call __init__ instead of obj.__dict__.update(attrs) to properly initialize the attributes of the class. In the MyClass class, the __init__ method should update the __dict__ attribute of the instance with the data parameter to properly initialize the instance attributes.
+
+Question: This code is supposed to use a generator function to yield all prime numbers up to a given limit. Fix the code.
+
+def primes(limit):
+    i = 2
+    while i < limit:
+        for j in range(2, i):
+            if i % j == 0:
+                break
+        else:
+            yield i
+        i += 1
+
+print(list(primes(20)))
+Code language: Python (python)
+Answer: The code is correct and will generate a list of prime numbers up to 20.
+
+Question: This code is supposed to use a context manager to open a file, write some data to it, and then automatically close the file. Fix the code.
+
+with open('output.txt', 'w') as f:
+    f.write('hello, world')
+Code language: Python (python)
+Answer:
+
+with open('output.txt', 'w') as f:
+    f.write('hello, worldn')
+Code language: JavaScript (javascript)
+The code is correct, but it should include a newline character at the end of the string to properly format the output in the file.

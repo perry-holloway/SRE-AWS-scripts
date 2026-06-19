@@ -1,0 +1,8 @@
+{"route":"/api/orders","request":{"latency_ms":12},"status":200}
+{"route":"/api/orders","request":{"latency_ms":25},"status":200}
+{"route":"/api/orders","request":{"latency_ms":40},"status":200}
+{"route":"/api/orders","request":{"latency_ms":80},"status":200}
+{"route":"/api/orders","request":{"latency_ms":100},"status":200}
+{"route":"/api/orders","request":{"latency_ms":250},"status":200}
+{"route":"/api/orders","request":{"latency_ms":500},"status":500}
+{"route":"/api/orders","request":{"latency_ms":900},"status":200}

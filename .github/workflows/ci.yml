@@ -1,0 +1,24 @@
+name: Script Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python -m compileall scripts
+
+      - name: Check Bash syntax
+        run: find scripts -name '*.sh' -print0 | xargs -0 -r -n1 bash -n

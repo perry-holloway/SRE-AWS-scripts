@@ -1,0 +1,27 @@
+{
+  "version": "0",
+  "id": "example",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.ec2",
+  "account": "123456789012",
+  "time": "2026-06-18T12:00:00Z",
+  "region": "us-east-1",
+  "detail": {
+    "eventTime": "2026-06-18T12:00:00Z",
+    "eventSource": "ec2.amazonaws.com",
+    "eventName": "RunInstances",
+    "awsRegion": "us-east-1",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "arn": "arn:aws:sts::123456789012:assumed-role/developer/alice"
+    },
+    "responseElements": {
+      "instancesSet": {
+        "items": [
+          {"instanceId": "i-0123456789abcdef0"},
+          {"instanceId": "i-0fedcba9876543210"}
+        ]
+      }
+    }
+  }
+}
