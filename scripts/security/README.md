@@ -29,3 +29,11 @@ python scripts/security/network_security_audit.py --region us-east-1
 ```
 
 Use `--json` with any script for machine-readable output. Review all findings before changing IAM, S3, security groups, or network interfaces.
+
+## EC2 CVE and Patch Audit Lambda
+
+`ssm_cve_patch_audit_lambda.py` is a Lambda handler designed for an EventBridge schedule. It reads the SSM-managed EC2 inventory and Patch Manager state, correlates managed nodes with active Amazon Inspector package-vulnerability findings, and reports nodes with missing patches or active CVEs. The handler never installs patches; it can save the full report to S3 and send a concise summary through SNS.
+
+Set the Lambda handler to `ssm_cve_patch_audit_lambda.lambda_handler`. Lambda provides `boto3`, so no package dependency is required. The required permissions are `ssm:DescribeInstanceInformation`, `ssm:GetInventory`, `ssm:DescribeInstancePatchStates`, and `inspector2:ListFindings`; add `s3:PutObject` and/or `sns:Publish` only when enabling those outputs.
+
+Set `STIG_BASELINE_NAME` to record the expected STIG-compatible Patch Manager baseline in every report. `NVD_ENRICHMENT=true` optionally enriches Inspector CVE IDs from the NVD API; this needs outbound internet access, and `NVD_API_KEY` is recommended for higher API limits.

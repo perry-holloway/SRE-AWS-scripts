@@ -63,6 +63,7 @@ AWS scripts require configured AWS credentials and permissions for the APIs they
 | `scripts/security/iam_access_hygiene_audit.py` | Flags IAM users without MFA, old or unused access keys, unused roles, and wildcard policies; optionally enriches results with IAM Access Advisor and Access Analyzer findings. |
 | `scripts/security/s3_security_audit.py` | Scans S3 buckets for public-access gaps, public ACLs, missing SSE-S3/SSE-KMS encryption, disabled versioning, missing public-ACL deny policy, and AWS Config compliance state. |
 | `scripts/security/network_security_audit.py` | Finds public ingress to SSH, RDP, and common database ports, unattached security groups, and available ENIs. |
+| `scripts/security/ssm_cve_patch_audit_lambda.py` | Scheduled Lambda that correlates SSM EC2 inventory and Patch Manager state with Amazon Inspector CVE findings, optionally enriching them from NVD and reporting to S3 or SNS. |
 
 ### Utilities
 
